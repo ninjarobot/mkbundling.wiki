@@ -11,6 +11,8 @@ A web server
 --------
 A larger example with more dependencies.
 
+If you send a large enough response that gzip compression will be effective, then mono will try to load System.IO.Compression and the native libraries to handle it.  This requires libMonoPosixHelper.so to be copied to the environment where the application will run.  If you're building a container image, this is best placed in /usr/lib.
+
 Configuration
 --------
 Configuration files are often necessary for third party libraries or even your own application code.  These can be bundled in as well.
